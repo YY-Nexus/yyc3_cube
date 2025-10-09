@@ -55,12 +55,33 @@ const result = await analyzeData({
 });
 ```
 
+## ✨ 核心特性
+
+### 设计系统核心特性
+- **丰富的组件库**：提供Button、Input、Badge等基础组件，以及复杂的布局和数据展示组件
+- **主题定制**：支持自定义主题颜色、字体、间距等设计元素
+- **语义化变体**：为组件提供多种变体，如primary、secondary、danger等，表达不同的语义
+- **响应式设计**：组件自动适配不同屏幕尺寸
+- **无障碍支持**：符合WCAG标准，支持键盘导航和屏幕阅读器
+- **TypeScript支持**：完整的类型定义，提升开发体验和代码质量
+
 ## 📦 核心组件列表
 
 ### Design System
 - **Button**: 支持多种变体和状态的按钮组件
-- **Badge**: 徽章组件，用于显示状态或计数
-- **Input**: 输入框组件，支持表单验证
+  - 变体：primary、secondary、outline、ghost、link
+  - 尺寸：sm、md、lg、xl
+  - 特性：加载状态、禁用状态、点击事件
+
+- **Badge**: 徽章组件，用于显示状态、计数或标签
+  - 变体：primary、secondary、success、warning、danger
+  - 尺寸：sm、md
+  - 用途：标记新内容、显示数量、分类标签
+
+- **Input**: 输入框组件，用于收集用户输入
+  - 类型：text、email、password等
+  - 特性：占位文本、值绑定、变更事件、禁用状态、错误状态、标签
+
 - 更多组件正在开发中...
 
 ## 📚 文档系统
@@ -128,6 +149,33 @@ npm run test --filter=@yyc3_cube/design-system
 # 发布指定模块（需NPM权限）
 npm publish --filter=@yyc3_cube/design-system --access public
 ```
+
+## 📱 响应式设计
+
+设计系统的所有组件都支持响应式设计，可以在不同屏幕尺寸上提供良好的用户体验。设计系统提供了`useMediaQuery`钩子，帮助开发者轻松实现响应式布局：
+
+```tsx
+import { Button, useMediaQuery } from '@yyc3_cube/design-system';
+
+function ResponsiveButton() {
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  
+  return (
+    <Button size={isMobile ? 'md' : 'lg'}>
+      {isMobile ? '确认' : '确认操作'}
+    </Button>
+  );
+}
+```
+
+## ⚡ 性能优化建议
+
+使用设计系统时，请注意以下性能优化建议：
+
+- **按需导入**：只导入项目中需要的组件
+- **避免不必要的重渲染**：使用React.memo和useCallback优化组件性能
+- **合理使用主题**：全局使用ThemeProvider，避免嵌套使用
+- **组件复用**：提取公共组件，减少代码重复
 
 ## 🎨 Storybook 预览
 
