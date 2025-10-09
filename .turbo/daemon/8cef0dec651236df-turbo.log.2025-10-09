@@ -1,0 +1,61 @@
+2025-10-09T00:13:18.273615Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("turbo.json")}
+2025-10-09T00:13:18.273623Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T00:13:18.373150Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/daemon/8cef0dec651236df-turbo.log.2025-10-08"), AnchoredSystemPathBuf(".turbo/daemon/8cef0dec651236df-turbo.log.2025-10-09"), AnchoredSystemPathBuf("turbo.json")}
+2025-10-09T00:13:18.373157Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T00:16:26.975005Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("turbo.json")}
+2025-10-09T00:16:26.975013Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T00:16:40.973465Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/18.cookie")}
+2025-10-09T00:16:40.973474Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:16:41.075028Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("apps/dashboard/.turbo"), AnchoredSystemPathBuf("packages/ai-analysis/.turbo"), AnchoredSystemPathBuf("packages/redis-cache/.turbo"), AnchoredSystemPathBuf(".turbo/cookies/23.cookie"), AnchoredSystemPathBuf(".turbo/cookies/27.cookie"), AnchoredSystemPathBuf(".turbo/cookies/22.cookie"), AnchoredSystemPathBuf(".turbo/cookies/30.cookie"), AnchoredSystemPathBuf(".turbo/cookies/19.cookie"), AnchoredSystemPathBuf("packages/websocket-core/.turbo"), AnchoredSystemPathBuf(".turbo/cookies/28.cookie"), AnchoredSystemPathBuf(".turbo/cookies/34.cookie"), AnchoredSystemPathBuf(".turbo/cookies/21.cookie"), AnchoredSystemPathBuf(".turbo/cookies/25.cookie"), AnchoredSystemPathBuf(".turbo/cookies/33.cookie"), AnchoredSystemPathBuf(".turbo/cookies/32.cookie"), AnchoredSystemPathBuf("apps/mobile/.turbo"), AnchoredSystemPathBuf("packages/design-system/.turbo"), AnchoredSystemPathBuf(".turbo/cookies/31.cookie"), AnchoredSystemPathBuf(".turbo/cookies/24.cookie"), AnchoredSystemPathBuf("packages/docs/.turbo"), AnchoredSystemPathBuf(".turbo/cookies/26.cookie"), AnchoredSystemPathBuf("apps/storybook/.turbo"), AnchoredSystemPathBuf(".turbo/cookies/29.cookie"), AnchoredSystemPathBuf(".turbo/cookies/20.cookie")}
+2025-10-09T00:16:41.075038Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Other("@yyc3_cube/mobile"), path: AnchoredSystemPathBuf("apps/mobile") }, WorkspacePackage { name: Other("@yyc3_cube/docs"), path: AnchoredSystemPathBuf("packages/docs") }, WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }, WorkspacePackage { name: Other("@yyc3_cube/redis-cache"), path: AnchoredSystemPathBuf("packages/redis-cache") }, WorkspacePackage { name: Other("@yyc3_cube/storybook"), path: AnchoredSystemPathBuf("apps/storybook") }, WorkspacePackage { name: Other("@yyc3_cube/ai-analysis"), path: AnchoredSystemPathBuf("packages/ai-analysis") }, WorkspacePackage { name: Other("@yyc3_cube/websocket-core"), path: AnchoredSystemPathBuf("packages/websocket-core") }, WorkspacePackage { name: Other("@yyc3_cube/dashboard"), path: AnchoredSystemPathBuf("apps/dashboard") }, WorkspacePackage { name: Other("@yyc3_cube/design-system"), path: AnchoredSystemPathBuf("packages/design-system") }}))
+2025-10-09T00:16:41.075049Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075056Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075062Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075068Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075072Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075078Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075081Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:16:41.075094Z  WARN turborepo_lib::package_changes_watcher: hashes are the same, no need to rerun
+2025-10-09T00:20:18.175604Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("README.md")}
+2025-10-09T00:20:18.175611Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:20:18.275106Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("README.md")}
+2025-10-09T00:20:18.275113Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:20:36.474368Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs")}
+2025-10-09T00:20:36.474376Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:21:14.275592Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/overview.mdx")}
+2025-10-09T00:21:14.275601Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:22:27.376182Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/design-system.mdx")}
+2025-10-09T00:22:27.376189Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:23:43.776236Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/ai-analysis.mdx")}
+2025-10-09T00:23:43.776244Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:23:43.876237Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/ai-analysis.mdx")}
+2025-10-09T00:23:43.876245Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:25:25.476283Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/redis-cache.mdx")}
+2025-10-09T00:25:25.476292Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:25:25.576874Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/redis-cache.mdx")}
+2025-10-09T00:25:25.576882Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:27:51.976667Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/websocket-core.mdx")}
+2025-10-09T00:27:51.976674Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:28:51.378205Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("docs/roadmap.mdx")}
+2025-10-09T00:28:51.378211Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:29:51.878000Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("CONTRIBUTING.md")}
+2025-10-09T00:29:51.878007Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:30:20.277302Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("LICENSE")}
+2025-10-09T00:30:20.277310Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T00:30:20.378317Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("LICENSE")}
+2025-10-09T00:30:20.378324Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T02:47:18.096326Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("turbo.json")}
+2025-10-09T02:47:18.096333Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T02:48:00.896691Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("turbo.json")}
+2025-10-09T02:48:00.896697Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T02:48:10.695252Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf(".turbo/cookies/40.cookie"), AnchoredSystemPathBuf(".turbo/cookies/41.cookie"), AnchoredSystemPathBuf(".turbo/cookies/38.cookie"), AnchoredSystemPathBuf(".turbo/cookies/37.cookie"), AnchoredSystemPathBuf(".turbo/cookies/43.cookie"), AnchoredSystemPathBuf(".turbo/cookies/35.cookie"), AnchoredSystemPathBuf(".turbo/cookies/39.cookie"), AnchoredSystemPathBuf(".turbo/cookies/36.cookie"), AnchoredSystemPathBuf(".turbo/cookies/42.cookie")}
+2025-10-09T02:48:10.695259Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T02:49:18.695720Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package.json")}
+2025-10-09T02:49:18.695728Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T02:49:18.796634Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package.json")}
+2025-10-09T02:49:18.796640Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T02:49:32.997074Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("package-lock.json")}
+2025-10-09T02:49:32.997082Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(Some({WorkspacePackage { name: Root, path: AnchoredSystemPathBuf("") }}))
+2025-10-09T02:49:59.897428Z  WARN turborepo_lib::package_changes_watcher: changed_files: {AnchoredSystemPathBuf("turbo.json")}
+2025-10-09T02:49:59.897437Z  WARN turborepo_lib::package_changes_watcher: changed_packages: Ok(All)
+2025-10-09T02:50:11.902325Z  INFO turborepo_lib::daemon::server: triggering shutdown

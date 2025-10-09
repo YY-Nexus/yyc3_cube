@@ -1,0 +1,31 @@
+# Redis Cache Documentation
+
+## Overview
+
+The Redis Cache package provides functionality for caching data using Redis.
+
+## Installation
+
+```bash
+npm install @yyc-cube/redis-cache
+```
+
+## Usage
+
+```javascript
+import { RedisCache } from '@yyc-cube/redis-cache';
+
+const cache = new RedisCache();
+
+// Set a value
+await cache.set('key', 'value');
+
+// Get a value
+const value = await cache.get('key');
+
+// Delete a value
+await cache.delete('key');
+
+// Clear all values
+await cache.clear();
+```

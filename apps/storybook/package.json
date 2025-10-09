@@ -1,0 +1,21 @@
+{
+  "name": "@yyc3_cube/storybook",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Storybook placeholder'",
+    "build": "echo 'Building storybook placeholder'"
+  },
+  "dependencies": {
+    "@storybook/addon-essentials": "^7.6.17",
+    "@storybook/addon-interactions": "^7.6.17",
+    "@storybook/addon-links": "^7.6.17",
+    "@storybook/blocks": "^7.6.17",
+    "@storybook/react": "^7.6.17",
+    "@storybook/react-vite": "^7.6.17",
+    "@storybook/test": "^7.6.17",
+    "storybook": "^7.6.17",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

@@ -1,0 +1,88 @@
+# YYC3 Cube 项目概览
+
+## 🔍 项目简介
+
+YYC3 Cube 是一套企业级前端解决方案，集成了多个核心模块，旨在为开发者提供一套完整、高效、可扩展的前端开发工具链。
+
+## 📦 核心模块
+
+### 1. Design System
+现代化UI组件库，提供丰富的组件、主题定制能力和语义化变体，帮助团队快速构建一致的用户界面。
+
+### 2. AI Analysis
+人工智能分析工具，提供数据处理、分析和可视化能力，帮助开发者轻松集成AI功能。
+
+### 3. Redis Cache
+高性能缓存管理模块，优化应用性能，减少服务器负载。
+
+### 4. WebSocket Core
+实时通信解决方案，支持双向通信、消息推送等功能，提升用户体验。
+
+## 🎯 设计理念
+
+- **模块化设计**：各模块独立开发、测试和发布，可按需使用
+- **统一接口**：保持API设计一致性，降低学习成本
+- **可扩展性**：支持自定义插件和扩展，满足不同项目需求
+- **性能优化**：注重代码效率和运行时性能
+- **用户体验优先**：所有功能设计都以提升最终用户体验为目标
+
+## 🏗️ 技术栈
+
+- **前端框架**：React, TypeScript
+- **构建工具**：Turborepo, Vite
+- **样式方案**：CSS-in-JS, 主题系统
+- **测试框架**：Vitest, Testing Library
+- **文档系统**：Storybook, MDX
+- **CI/CD**：GitHub Actions
+
+## 🚀 快速入门
+
+### 安装
+
+```bash
+# 安装所有模块
+npm install @yyc3_cube/design-system @yyc3_cube/ai-analysis @yyc3_cube/redis-cache @yyc3_cube/websocket-core
+
+# 或单独安装所需模块
+npm install @yyc3_cube/design-system
+```
+
+### 项目结构
+
+YYC3 Cube 采用 monorepo 架构，使用 Turborepo 进行管理：
+
+```
+├── apps/
+│   ├── dashboard/   # 仪表盘应用
+│   ├── mobile/      # 移动应用
+│   └── storybook/   # Storybook 文档站点
+├── packages/
+│   ├── design-system/    # UI组件库
+│   ├── ai-analysis/      # AI分析工具
+│   ├── redis-cache/      # Redis缓存管理
+│   └── websocket-core/   # WebSocket通信
+├── docs/                 # 文档
+├── turbo.json            # Turborepo配置
+└── package.json          # 根包配置
+```
+
+## 💡 最佳实践
+
+- **按需导入**：只导入项目中需要的组件和功能，减小打包体积
+- **遵循设计规范**：使用主题系统保持视觉一致性
+- **组件组合**：利用组件的组合能力构建复杂界面
+- **性能优化**：合理使用缓存和懒加载
+- **测试覆盖**：为自定义组件和业务逻辑编写测试
+
+## 🤝 社区与支持
+
+- **GitHub Issues**：提交问题和功能请求
+- **贡献指南**：参与项目开发和改进
+- **版本更新**：关注更新日志和迁移指南
+
+## 📚 下一步
+
+- 查看[设计系统文档](design-system.mdx)了解组件使用
+- 探索[AI分析工具文档](ai-analysis.mdx)学习数据处理
+- 阅读[Redis缓存管理文档](redis-cache.mdx)优化应用性能
+- 了解[WebSocket通信文档](websocket-core.mdx)实现实时功能

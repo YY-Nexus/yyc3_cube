@@ -1,0 +1,318 @@
+# YYC Cube Design System
+
+## Overview
+
+The YYC Cube Design System provides a comprehensive set of reusable components, design tokens, and utilities for building consistent, accessible, and beautiful user interfaces across the YYC Cube ecosystem.
+
+## Getting Started
+
+To use the Design System in your project, install it via npm or yarn:
+
+```bash
+npm install @yyc-cube/design-system
+# or
+yarn add @yyc-cube/design-system
+```
+
+Then import components and utilities as needed:
+
+```tsx
+import { Button, Card, colors } from '@yyc-cube/design-system';
+```
+
+## Components
+
+### Button
+
+The Button component triggers actions or events. It supports multiple variants, sizes, and states.
+
+#### Props
+- `variant`: 'primary' | 'secondary' | 'ghost' | 'danger' - Determines the visual style of the button
+- `size`: 'sm' | 'md' | 'lg' - Controls the size of the button
+- `disabled`: boolean - Disables the button when true
+- `onClick`: (event: React.MouseEvent) => void - Click event handler
+- `className`: string - Additional CSS classes
+
+#### Examples
+
+```tsx
+import Button from '@yyc-cube/design-system';
+
+// Basic usage
+<Button variant="primary">Primary Button</Button>
+
+// Secondary button
+<Button variant="secondary">Secondary Button</Button>
+
+// Disabled button
+<Button variant="primary" disabled>Disabled Button</Button>
+
+// Large button
+<Button variant="primary" size="lg">Large Button</Button>
+
+// Button with click handler
+<Button variant="primary" onClick={() => console.log('Clicked!')}>Click Me</Button>
+```
+
+### Badge
+
+The Badge component displays small pieces of information, such as notifications or status indicators.
+
+#### Props
+- `variant`: 'primary' | 'secondary' | 'success' | 'warning' | 'danger' | 'info' - Visual style
+- `className`: string - Additional CSS classes
+- `children`: React.ReactNode - Content to display inside the badge
+
+#### Examples
+
+```tsx
+import Badge from '@yyc-cube/design-system';
+
+// Success status badge
+<Badge variant="success">Success</Badge>
+
+// Warning status badge
+<Badge variant="warning">Warning</Badge>
+
+// Danger status badge
+<Badge variant="danger">Error</Badge>
+
+// Badge with count
+<Badge variant="primary">5 new messages</Badge>
+```
+
+### Input
+
+The Input component allows users to enter text or data.
+
+#### Props
+- `placeholder`: string - Placeholder text
+- `value`: string - Current value
+- `onChange`: (event: React.ChangeEvent<HTMLInputElement>) => void - Change event handler
+- `disabled`: boolean - Disables the input when true
+- `type`: string - Input type (text, email, password, etc.)
+- `className`: string - Additional CSS classes
+
+#### Examples
+
+```tsx
+import Input from '@yyc-cube/design-system';
+
+// Basic text input
+<Input placeholder="Enter your name" />
+
+// Input with value and onChange handler
+<Input 
+  value={userName} 
+  onChange={(e) => setUserName(e.target.value)} 
+  placeholder="Update your name"
+/>
+
+// Disabled input
+<Input placeholder="Disabled field" disabled />
+
+// Email input
+<Input type="email" placeholder="Enter your email" />
+```
+
+### Logo
+
+The Logo component displays the YYC Cube brand logo in various formats and styles.
+
+#### Props
+- `variant`: 'icon' | 'short' | 'short-en' - Determines the logo format
+- `size`: 'small' | 'large' | 'xlarge' - Controls the logo size
+- `color`: 'primary' | 'secondary' | 'accent' | 'white' | 'black' - Logo color variant
+- `withTagline`: boolean - Whether to display the tagline with the logo
+- `className`: string - Additional CSS classes
+
+#### Examples
+
+```tsx
+import Logo from '@yyc-cube/design-system';
+
+// Icon-only logo (small size)
+<Logo variant="icon" size="small" />
+
+// Short Chinese logo with tagline
+<Logo variant="short" withTagline />
+
+// Short English logo with secondary color
+<Logo variant="short-en" color="secondary" />
+
+// Extra large primary logo with tagline
+<Logo variant="short" size="xlarge" withTagline />
+```
+
+### Card
+
+The Card component provides a flexible container for grouping related content.
+
+#### Main Card Component Props
+- `variant`: 'elevated' | 'outlined' | 'filled' - Visual style variant
+- `padding`: 'sm' | 'md' | 'lg' - Controls the padding inside the card
+- `rounded`: 'sm' | 'md' | 'lg' | 'xl' | 'full' - Controls the border radius
+- `shadow`: 'sm' | 'md' | 'lg' - Controls the shadow intensity
+- `className`: string - Additional CSS classes
+- `children`: React.ReactNode - Content to display inside the card
+
+#### Subcomponents (Card.Header, Card.Body, Card.Footer)
+- `className`: string - Additional CSS classes
+- `children`: React.ReactNode - Content for the section
+
+#### Examples
+
+```tsx
+import Card from '@yyc-cube/design-system';
+
+// Basic card
+<Card>
+  <Card.Header>
+    <h3>Card Title</h3>
+  </Card.Header>
+  <Card.Body>
+    <p>Card content goes here.</p>
+  </Card.Body>
+  <Card.Footer>
+    <Button variant="primary">Action</Button>
+  </Card.Footer>
+</Card>
+
+// Outlined card with large padding
+<Card variant="outlined" padding="lg">
+  <p>Content with more space around it</p>
+</Card>
+
+// Filled card with small radius
+<Card variant="filled" rounded="sm">
+  <p>Card with sharp corners</p>
+</Card>
+
+// Elevated card with large shadow
+<Card variant="elevated" shadow="lg">
+  <p>Card with prominent shadow</p>
+</Card>
+```
+
+### YYCCardBlock
+
+The YYCCardBlock component is a pre-built card layout designed for low-code visualization scenarios.
+
+#### Props
+- `title`: string - Title for the card block
+- `description`: string - Description text
+- `variant`: 'default' | 'highlight' | 'minimal' - Visual style variant
+- `showLogo`: boolean - Whether to show the logo in the header
+- `logoVariant`: 'icon' | 'short' | 'short-en' - Which logo variant to use
+- `showTagline`: boolean - Whether to show the tagline with the logo
+- `actions`: Array<{ label: string; onClick: () => void }> - Action buttons for the footer
+- `className`: string - Additional CSS classes
+- `children`: React.ReactNode - Content to display in the card body
+
+#### Examples
+
+```tsx
+import YYCCardBlock from '@yyc-cube/design-system';
+
+// Basic card block
+<YYCCardBlock 
+  title="Analytics Dashboard"
+  description="View your key performance metrics"
+>
+  <div>Analytics charts and data visualization here</div>
+</YYCCardBlock>
+
+// Highlighted card block with actions
+<YYCCardBlock 
+  title="New Feature"
+  description="Check out our latest updates"
+  variant="highlight"
+  actions={[
+    { label: 'Learn More', onClick: () => console.log('Learn More clicked') },
+    { label: 'Try Now', onClick: () => console.log('Try Now clicked') }
+  ]}
+>
+  <p>Feature details and documentation</p>
+</YYCCardBlock>
+
+// Minimal card block without logo
+<YYCCardBlock 
+  title="Settings"
+  variant="minimal"
+  showLogo={false}
+>
+  <div>Settings form here</div>
+</YYCCardBlock>
+```
+
+## Design Tokens
+
+The design system provides a comprehensive set of design tokens that can be imported and used directly in your components.
+
+### Colors
+
+A complete palette of colors for consistent branding and UI development.
+
+```tsx
+import { colors } from '@yyc-cube/design-system';
+
+// Example usage
+const CustomComponent = styled.div`
+  background-color: ${colors.primary.main};
+  color: ${colors.white};
+`;
+```
+
+### Spacing
+
+A consistent scale of spacing values for layout and component sizing.
+
+```tsx
+import { spacing } from '@yyc-cube/design-system';
+
+// Example usage
+const SpacedContainer = styled.div`
+  padding: ${spacing.lg};
+  margin-bottom: ${spacing.md};
+`;
+```
+
+### Border Radius
+
+A scale of border radius values for consistent corner styling.
+
+```tsx
+import { borderRadius } from '@yyc-cube/design-system';
+
+// Example usage
+const RoundedElement = styled.div`
+  border-radius: ${borderRadius.xl};
+`;
+```
+
+## Utilities
+
+The design system includes utility functions to assist with common development tasks.
+
+### Hooks
+
+Custom React hooks for common UI patterns and state management.
+
+```tsx
+import { useTheme, useMediaQuery } from '@yyc-cube/design-system';
+
+// Example usage
+function ResponsiveComponent() {
+  const theme = useTheme();
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  
+  return (
+    <div style={{
+      backgroundColor: theme.colors.background,
+      padding: isMobile ? theme.spacing.sm : theme.spacing.md
+    }}>
+      Responsive content
+    </div>
+  );
+}
+```

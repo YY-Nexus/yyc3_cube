@@ -1,0 +1,15 @@
+{
+  "name": "@yyc3_cube/dashboard",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Dashboard app placeholder'",
+    "build": "echo 'Building dashboard app placeholder'",
+    "start": "echo 'Starting dashboard app placeholder'"
+  },
+  "dependencies": {
+    "next": "^14.1.0",
+    "react": "^18.2.0",
+    "react-dom": "^18.2.0"
+  }
+}

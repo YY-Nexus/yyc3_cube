@@ -1,0 +1,17 @@
+{
+  "$schema": "https://typedoc.org/schema.json",
+  "entryPoints": ["src"],
+  "out": "docs/api",
+  "name": "YYC Cube Design System API",
+  "exclude": ["stories/**", "**/*.test.tsx"],
+  "theme": "default",
+  "tsconfig": "./tsconfig.json",
+  "cleanOutputDir": true,
+  "readme": "README.md",
+  "disableSources": false,
+  "excludePrivate": true,
+  "excludeProtected": false,
+  "excludeInternal": true,
+  "categorizeByGroup": true,
+  "hideGenerator": false
+}

@@ -1,0 +1,5 @@
+{
+  "typescript.tsconfig": "./tsconfig.json",
+  "typescript.enableProjectReferences": true,
+  "typescript.preferences.importModuleSpecifierEnding": "auto"
+}

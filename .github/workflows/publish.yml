@@ -1,0 +1,48 @@
+name: Publish Packages
+
+on:
+  push:
+    tags:
+      - 'design-system-v*'
+      - 'ai-analysis-v*'
+      - 'redis-cache-v*'
+      - 'websocket-core-v*'
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: '18'
+          registry-url: 'https://registry.npmjs.org'
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Run lint
+        run: npm run lint
+
+      - name: Run tests
+        run: npm test
+
+      - name: Get package name from tag
+        id: get_package
+        run: |
+          TAG_NAME=${GITHUB_REF##*/}
+          PACKAGE_NAME=$(echo $TAG_NAME | cut -d'-' -f1,2)
+          echo "package=${PACKAGE_NAME}" >> $GITHUB_OUTPUT
+
+      - name: Build package
+        run: npm run build --workspace=@yyc3_cube/${{ steps.get_package.outputs.package }}
+
+      - name: Publish package
+        run: npm publish --workspace=@yyc3_cube/${{ steps.get_package.outputs.package }} --access public
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}

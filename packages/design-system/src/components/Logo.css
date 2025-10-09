@@ -1,0 +1,123 @@
+/* Logo.css */
+
+/* 基础样式 */
+.yyc-logo-icon,
+.yyc-logo-short,
+.yyc-logo-short-en,
+.yyc-logo-full {
+  display: inline-flex;
+  align-items: center;
+  font-weight: 700;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+  transition: all 0.2s ease;
+  position: relative;
+}
+
+.yyc-logo-full {
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.yyc-logo-main {
+  display: inline-flex;
+  align-items: center;
+}
+
+.yyc-logo-tagline {
+  margin-top: 0.25rem;
+  font-size: 0.75rem;
+  font-weight: 400;
+  line-height: 1.25;
+  max-width: 100%;
+}
+
+/* 上标样式 */
+.yyc-logo-superscript {
+  position: relative;
+  top: -0.5em;
+  font-size: 0.7em;
+  font-weight: 600;
+  vertical-align: baseline;
+  margin-left: 1px;
+}
+
+/* 尺寸变体 */
+.yyc-logo-small {
+  font-size: 0.875rem;
+}
+
+.yyc-logo-medium {
+  font-size: 1rem;
+}
+
+.yyc-logo-large {
+  font-size: 1.25rem;
+}
+
+.yyc-logo-xlarge {
+  font-size: 1.5rem;
+}
+
+.yyc-logo-small .yyc-logo-tagline {
+  font-size: 0.625rem;
+}
+
+.yyc-logo-large .yyc-logo-tagline,
+.yyc-logo-xlarge .yyc-logo-tagline {
+  font-size: 0.875rem;
+}
+
+/* 颜色变体 */
+.yyc-logo-primary {
+  color: var(--yyc-primary-600);
+}
+
+.yyc-logo-secondary {
+  color: var(--yyc-secondary-600);
+}
+
+.yyc-logo-accent {
+  color: var(--yyc-accent-600);
+}
+
+.yyc-logo-white {
+  color: white;
+}
+
+.yyc-logo-black {
+  color: #1f1f1f;
+}
+
+/* 立方效果 */
+.yyc-logo-icon:hover,
+.yyc-logo-short:hover,
+.yyc-logo-short-en:hover,
+.yyc-logo-full:hover {
+  transform: translateY(-1px);
+}
+
+/* 悬停动画 */
+.yyc-logo-icon::before,
+.yyc-logo-short::before,
+.yyc-logo-short-en::before,
+.yyc-logo-full::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.2) 0%, rgba(255, 255, 255, 0) 100%);
+  transform: translateZ(-1px);
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.2s ease;
+}
+
+.yyc-logo-icon:hover::before,
+.yyc-logo-short:hover::before,
+.yyc-logo-short-en:hover::before,
+.yyc-logo-full:hover::before {
+  opacity: 1;
+}

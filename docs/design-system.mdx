@@ -1,0 +1,276 @@
+# 设计系统
+
+## 🎨 设计系统简介
+
+YYC3 Cube 设计系统是一套完整的UI组件库，提供了丰富的可复用组件、主题定制能力和语义化变体，帮助团队快速构建一致、美观、易用的用户界面。
+
+## ✨ 核心特性
+
+- **丰富的组件库**：提供Button、Input、Badge等基础组件，以及复杂的布局和数据展示组件
+- **主题定制**：支持自定义主题颜色、字体、间距等设计元素
+- **语义化变体**：为组件提供多种变体，如primary、secondary、danger等，表达不同的语义
+- **响应式设计**：组件自动适配不同屏幕尺寸
+- **无障碍支持**：符合WCAG标准，支持键盘导航和屏幕阅读器
+- **TypeScript支持**：完整的类型定义，提升开发体验和代码质量
+
+## 📦 安装
+
+```bash
+npm install @yyc3_cube/design-system
+# 或
+pnpm add @yyc3_cube/design-system
+# 或
+ yarn add @yyc3_cube/design-system
+```
+
+## 🚀 快速开始
+
+### 基础使用
+
+```tsx
+import React from 'react';
+import { Button } from '@yyc3_cube/design-system';
+
+function App() {
+  return (
+    <Button variant="primary" size="md">
+      点击我
+    </Button>
+  );
+}
+
+export default App;
+```
+
+### 主题配置
+
+```tsx
+import React from 'react';
+import { ThemeProvider, createTheme } from '@yyc3_cube/design-system';
+import { Button } from '@yyc3_cube/design-system';
+
+// 创建自定义主题
+const customTheme = createTheme({
+  colors: {
+    primary: '#4361ee',
+    secondary: '#3f37c9',
+    success: '#4cc9f0',
+    warning: '#f72585',
+    danger: '#4361ee',
+  },
+  typography: {
+    fontFamily: 'Inter, sans-serif',
+  },
+});
+
+function App() {
+  return (
+    <ThemeProvider theme={customTheme}>
+      <Button variant="primary" size="md">
+        自定义主题按钮
+      </Button>
+    </ThemeProvider>
+  );
+}
+
+export default App;
+```
+
+## 📚 组件文档
+
+### Button
+
+按钮组件，用于触发操作或提交表单。
+
+**属性**：
+- `variant`: `primary` | `secondary` | `outline` | `ghost` | `link` - 按钮变体
+- `size`: `sm` | `md` | `lg` | `xl` - 按钮大小
+- `loading`: `boolean` - 是否显示加载状态
+- `disabled`: `boolean` - 是否禁用
+- `onClick`: `(e: React.MouseEvent) => void` - 点击事件处理函数
+
+**示例**：
+
+```tsx
+import { Button } from '@yyc3_cube/design-system';
+
+// 基础按钮
+<Button>基础按钮</Button>
+
+// 主按钮
+<Button variant="primary">主按钮</Button>
+
+// 次要按钮
+<Button variant="secondary">次要按钮</Button>
+
+// 加载状态
+<Button loading>加载中...</Button>
+
+// 大尺寸按钮
+<Button size="lg">大按钮</Button>
+```
+
+### Input
+
+输入框组件，用于收集用户输入。
+
+**属性**：
+- `type`: 输入类型，如 `text`、`email`、`password` 等
+- `placeholder`: 占位文本
+- `value`: 输入值
+- `onChange`: 值变更事件处理函数
+- `disabled`: 是否禁用
+- `error`: 是否显示错误状态
+- `label`: 输入框标签
+
+**示例**：
+
+```tsx
+import { Input } from '@yyc3_cube/design-system';
+
+// 基础输入框
+<Input placeholder="请输入内容" />
+
+// 带标签的输入框
+<Input label="用户名" placeholder="请输入用户名" />
+
+// 密码输入框
+<Input type="password" placeholder="请输入密码" />
+
+// 错误状态
+<Input error placeholder="请输入内容" />
+```
+
+### Badge
+
+徽章组件，用于显示状态、计数或标签。
+
+**属性**：
+- `variant`: `primary` | `secondary` | `success` | `warning` | `danger` - 徽章变体
+- `size`: `sm` | `md` - 徽章大小
+- `children`: 徽章内容
+
+**示例**：
+
+```tsx
+import { Badge } from '@yyc3_cube/design-system';
+
+// 基础徽章
+<Badge>新</Badge>
+
+// 主色调徽章
+<Badge variant="primary">热门</Badge>
+
+// 成功状态徽章
+<Badge variant="success">已完成</Badge>
+
+// 计数徽章
+<Badge>99+</Badge>
+```
+
+## 🎯 设计指南
+
+### 颜色系统
+
+设计系统采用了现代的色彩方案，包括主色、辅助色、状态色和中性色：
+
+- **主色**：代表品牌形象，用于关键操作和高亮显示
+- **辅助色**：用于次要操作和视觉区分
+- **状态色**：用于表示成功、警告、错误等状态
+- **中性色**：用于文本、背景和边框
+
+### 排版系统
+
+设计系统使用现代无衬线字体，建立了清晰的字号和行高层次：
+- 标题：大尺寸、粗体，用于页面和区块标题
+- 副标题：中等尺寸、中等粗细，用于次级标题
+- 正文：标准尺寸，用于主要内容
+- 辅助文字：小尺寸，用于说明和提示
+
+### 间距系统
+
+设计系统采用4px网格系统，确保组件间的间距一致和协调：
+- 小间距：8px，用于组件内部元素
+- 中等间距：16px，用于相邻组件
+- 大间距：24px，用于区块之间
+- 更大间距：32px或更多，用于页面布局
+
+## 🛠️ 开发指南
+
+### 组件组合
+
+设计系统的组件支持灵活组合，可以构建复杂的界面：
+
+```tsx
+import { Input, Button, Badge, Card } from '@yyc3_cube/design-system';
+
+function SearchCard() {
+  return (
+    <Card>
+      <div style={{ display: 'flex', gap: 12 }}>
+        <Input placeholder="搜索..." style={{ flex: 1 }} />
+        <Button variant="primary">搜索</Button>
+      </div>
+      <div style={{ marginTop: 16 }}>
+        <Badge variant="secondary">热门搜索</Badge>
+        <div style={{ marginTop: 8, display: 'flex', gap: 8 }}>
+          <span>设计系统</span>
+          <span>UI组件</span>
+          <span>主题定制</span>
+        </div>
+      </div>
+    </Card>
+  );
+}
+```
+
+### 性能优化
+
+使用设计系统时，请注意以下性能优化建议：
+
+- **按需导入**：只导入项目中需要的组件
+- **避免不必要的重渲染**：使用React.memo和useCallback优化组件性能
+- **合理使用主题**：全局使用ThemeProvider，避免嵌套使用
+- **组件复用**：提取公共组件，减少代码重复
+
+## 📱 响应式设计
+
+设计系统的组件都支持响应式设计，可以在不同屏幕尺寸上提供良好的用户体验：
+
+```tsx
+import { Button, useMediaQuery } from '@yyc3_cube/design-system';
+
+function ResponsiveButton() {
+  const isMobile = useMediaQuery('(max-width: 768px)');
+  
+  return (
+    <Button size={isMobile ? 'md' : 'lg'}>
+      {isMobile ? '确认' : '确认操作'}
+    </Button>
+  );
+}
+```
+
+## 🤝 贡献指南
+
+我们欢迎社区贡献，如果你想为设计系统贡献代码或提出建议，请参考以下流程：
+
+1. Fork 仓库
+2. 创建特性分支
+3. 提交更改
+4. 推送到远程分支
+5. 创建 Pull Request
+
+## 📝 版本更新
+
+请关注版本更新日志，了解新功能和变更：
+
+- **v0.0.1**：初始版本，包含Button、Input、Badge等基础组件
+- **v0.1.0**：添加主题系统和响应式支持
+- **v1.0.0**：正式版本，完善组件库和文档
+
+## 📚 相关资源
+
+- [Storybook 文档站点](https://storybook.yyc3.com)：交互式组件预览和文档
+- [GitHub 仓库](https://github.com/yyc3/yyc3_cube)：查看源码和提交问题
+- [集成指南](integration-guide.md)：学习如何将设计系统集成到现有项目

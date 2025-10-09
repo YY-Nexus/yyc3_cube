@@ -1,0 +1,33 @@
+# WebSocket Core Documentation
+
+## Overview
+
+The WebSocket Core package provides functionality for real-time communication using WebSockets.
+
+## Installation
+
+```bash
+npm install @yyc-cube/websocket-core
+```
+
+## Usage
+
+```javascript
+import { WebSocketClient } from '@yyc-cube/websocket-core';
+
+const client = new WebSocketClient('ws://localhost:8080');
+
+// Connect to the WebSocket server
+client.connect();
+
+// Send a message
+client.send({ type: 'message', data: 'Hello world' });
+
+// Listen for messages
+client.on('message', (message) => {
+  console.log('Received message:', message);
+});
+
+// Close the connection
+client.disconnect();
+```

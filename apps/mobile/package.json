@@ -1,0 +1,13 @@
+{
+  "name": "@yyc3_cube/mobile",
+  "version": "0.0.1",
+  "private": true,
+  "scripts": {
+    "dev": "echo 'Mobile app placeholder'",
+    "build": "echo 'Building mobile app placeholder'",
+    "start": "echo 'Starting mobile app placeholder'"
+  },
+  "dependencies": {
+    "expo": "^50.0.0"
+  }
+}

@@ -1,0 +1,31 @@
+/* 低代码组件样式 */
+.yyc-card-block {
+  max-width: 360px;
+  margin: 0 auto;
+}
+
+.yyc-card-block-title {
+  margin-top: 1rem;
+  margin-bottom: 0.5rem;
+  color: #1f1f1f;
+  font-size: 1.25rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.yyc-card-block-content {
+  color: #434343;
+  line-height: 1.75;
+  font-size: 0.875rem;
+}
+
+.yyc-card-block .yyc-card-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.yyc-card-block .yyc-card-footer {
+  display: flex;
+  justify-content: flex-end;
+}

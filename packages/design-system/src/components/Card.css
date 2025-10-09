@@ -1,0 +1,80 @@
+/* Card.css */
+
+/* 基础样式 */
+.yyc-card {
+  background-color: white;
+  color: #434343;
+  transition: all 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+.yyc-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0) 100%);
+  transform: translateZ(-1px);
+  pointer-events: none;
+}
+
+/* 变体样式 */
+.yyc-card-elevated {
+  border: none;
+}
+
+.yyc-card-outlined {
+  border: 1px solid #e8e8e8;
+}
+
+.yyc-card-filled {
+  background-color: #fafafa;
+  border: none;
+}
+
+/* 内边距变体 */
+.yyc-card-padding-none { padding: 0; }
+.yyc-card-padding-small { padding: 0.75rem; }
+.yyc-card-padding-medium { padding: 1.5rem; }
+.yyc-card-padding-large { padding: 2rem; }
+
+/* 圆角变体 */
+.yyc-card-rounded-none { border-radius: 0; }
+.yyc-card-rounded-small { border-radius: 0.25rem; }
+.yyc-card-rounded-medium { border-radius: 0.5rem; }
+.yyc-card-rounded-large { border-radius: 1rem; }
+
+/* 阴影变体 */
+.yyc-card-shadow-none { box-shadow: none; }
+.yyc-card-shadow-small { box-shadow: var(--yyc-shadow-sm); }
+.yyc-card-shadow-medium { box-shadow: var(--yyc-shadow-md); }
+.yyc-card-shadow-large { box-shadow: var(--yyc-shadow-lg); }
+
+/* 子组件样式 */
+.yyc-card-header {
+  padding-bottom: 1rem;
+  border-bottom: 1px solid #e8e8e8;
+  margin-bottom: 1rem;
+}
+
+.yyc-card-body {
+  flex: 1;
+}
+
+.yyc-card-footer {
+  padding-top: 1rem;
+  border-top: 1px solid #e8e8e8;
+  margin-top: 1rem;
+}
+
+/* 立方效果 */
+.yyc-card:hover {
+  transform: translateY(-2px);
+}
+
+.yyc-card-shadow-medium:hover {
+  box-shadow: var(--yyc-shadow-lg);
+}

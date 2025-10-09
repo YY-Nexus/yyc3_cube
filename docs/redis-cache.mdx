@@ -1,0 +1,450 @@
+# Redis 缓存管理
+
+## 🚀 Redis 缓存管理简介
+
+YYC3 Cube Redis 缓存管理模块是一套高性能的缓存解决方案，基于 Redis 实现，提供了简洁的 API 接口，帮助开发者轻松集成缓存功能，提升应用性能。
+
+## ✨ 核心特性
+
+- **简单易用**：提供简洁的 API，降低使用门槛
+- **高性能**：基于 Redis 实现，提供高吞吐量和低延迟
+- **自动过期**：支持设置缓存过期时间
+- **缓存预热**：支持预热常用数据，减少冷启动时间
+- **分布式支持**：支持分布式环境下的缓存一致性
+- **错误处理**：内置错误处理机制，确保系统稳定性
+- **TypeScript 支持**：完整的类型定义，提升开发体验
+
+## 📦 安装
+
+```bash
+npm install @yyc3_cube/redis-cache
+# 或
+pnpm add @yyc3_cube/redis-cache
+# 或
+yarn add @yyc3_cube/redis-cache
+```
+
+## 🚀 快速开始
+
+### 基础配置
+
+```tsx
+import { RedisCacheClient } from '@yyc3_cube/redis-cache';
+
+// 创建 Redis 缓存客户端
+const cacheClient = new RedisCacheClient({
+  host: 'localhost',
+  port: 6379,
+  // 可选配置
+  password: 'your-password',
+  db: 0,
+  // 连接池配置
+  pool: {
+    max: 10,
+    min: 2
+  }
+});
+```
+
+### 基本操作
+
+```tsx
+// 设置缓存
+await cacheClient.set('user:1', { id: 1, name: '张三', age: 30 });
+
+// 设置带过期时间的缓存（5分钟后过期）
+await cacheClient.set('session:123', { userId: 1, token: 'abc123' }, { ttl: 300 });
+
+// 获取缓存
+const user = await cacheClient.get('user:1');
+console.log(user); // { id: 1, name: '张三', age: 30 }
+
+// 检查缓存是否存在
+const exists = await cacheClient.exists('user:1');
+console.log(exists); // true
+
+// 删除缓存
+await cacheClient.del('user:1');
+
+// 清除所有缓存
+await cacheClient.clear();
+```
+
+### 批量操作
+
+```tsx
+// 批量设置缓存
+await cacheClient.mSet({
+  'user:1': { id: 1, name: '张三' },
+  'user:2': { id: 2, name: '李四' },
+  'user:3': { id: 3, name: '王五' }
+});
+
+// 批量获取缓存
+const users = await cacheClient.mGet(['user:1', 'user:2', 'user:3']);
+console.log(users); // [{ id: 1, name: '张三' }, { id: 2, name: '李四' }, { id: 3, name: '王五' }]
+
+// 批量删除缓存
+await cacheClient.mDel(['user:1', 'user:2']);
+```
+
+## 📚 API 文档
+
+### RedisCacheClient
+
+Redis 缓存客户端类，提供所有缓存操作的入口。
+
+**构造函数参数**：
+- `config`: Redis 连接配置
+  - `host`: Redis 服务器主机名
+  - `port`: Redis 服务器端口
+  - `password`: Redis 密码（可选）
+  - `db`: Redis 数据库索引（可选，默认 0）
+  - `pool`: 连接池配置（可选）
+    - `max`: 最大连接数
+    - `min`: 最小连接数
+    - `acquireTimeoutMillis`: 获取连接超时时间（毫秒）
+
+**主要方法**：
+
+#### set(key, value, options?)
+
+设置缓存项。
+
+- `key`: 缓存键
+- `value`: 缓存值（支持任意 JSON 序列化的值）
+- `options`: 可选配置
+  - `ttl`: 生存时间（秒）
+  - `tags`: 缓存标签，用于分组管理（如 `['users', 'profile']`）
+
+**返回值**：Promise<void>
+
+#### get(key)
+
+获取缓存项。
+
+- `key`: 缓存键
+
+**返回值**：Promise<T | null>（T 为缓存值类型）
+
+#### exists(key)
+
+检查缓存是否存在。
+
+- `key`: 缓存键
+
+**返回值**：Promise<boolean>
+
+#### del(key)
+
+删除缓存项。
+
+- `key`: 缓存键
+
+**返回值**：Promise<void>
+
+#### clear()
+
+清除所有缓存。
+
+**返回值**：Promise<void>
+
+#### mSet(items, options?)
+
+批量设置缓存项。
+
+- `items`: 键值对对象
+- `options`: 可选配置（同 set 方法）
+
+**返回值**：Promise<void>
+
+#### mGet(keys)
+
+批量获取缓存项。
+
+- `keys`: 缓存键数组
+
+**返回值**：Promise<Array<T | null>>
+
+#### mDel(keys)
+
+批量删除缓存项。
+
+- `keys`: 缓存键数组
+
+**返回值**：Promise<void>
+
+#### increment(key, by?)
+
+递增缓存项的值（仅对数字类型有效）。
+
+- `key`: 缓存键
+- `by`: 递增量（默认 1）
+
+**返回值**：Promise<number>（递增后的值）
+
+#### decrement(key, by?)
+
+递减缓存项的值（仅对数字类型有效）。
+
+- `key`: 缓存键
+- `by`: 递减量（默认 1）
+
+**返回值**：Promise<number>（递减后的值）
+
+#### getOrSet(key, factory, options?)
+
+获取缓存项，如果不存在则通过 factory 函数生成并设置。
+
+- `key`: 缓存键
+- `factory`: 生成缓存值的函数 `() => Promise<T>`
+- `options`: 可选配置（同 set 方法）
+
+**返回值**：Promise<T>
+
+#### deleteByTag(tag)
+
+删除带有指定标签的所有缓存项。
+
+- `tag`: 缓存标签
+
+**返回值**：Promise<number>（删除的缓存项数量）
+
+## 🎯 使用场景
+
+### API 响应缓存
+
+缓存 API 响应，减少数据库查询，提升响应速度：
+
+```tsx
+import { RedisCacheClient } from '@yyc3_cube/redis-cache';
+
+const cacheClient = new RedisCacheClient({
+  host: 'localhost',
+  port: 6379
+});
+
+// API 路由处理函数示例
+async function getUserProfile(req, res) {
+  const userId = req.params.id;
+  const cacheKey = `user:profile:${userId}`;
+  
+  // 尝试从缓存获取
+  const cachedProfile = await cacheClient.get(cacheKey);
+  if (cachedProfile) {
+    return res.json(cachedProfile);
+  }
+  
+  // 缓存未命中，从数据库获取
+  const userProfile = await database.getUserProfile(userId);
+  
+  // 存入缓存，24小时过期
+  await cacheClient.set(cacheKey, userProfile, { ttl: 86400 });
+  
+  return res.json(userProfile);
+}
+```
+
+### 会话管理
+
+使用缓存存储用户会话信息：
+
+```tsx
+import { RedisCacheClient } from '@yyc3_cube/redis-cache';
+
+const cacheClient = new RedisCacheClient({
+  host: 'localhost',
+  port: 6379
+});
+
+// 创建用户会话
+async function createSession(userId) {
+  const sessionId = generateSessionId();
+  const sessionData = {
+    userId,
+    createdAt: Date.now(),
+    lastAccessedAt: Date.now()
+  };
+  
+  // 会话有效期设置为7天
+  await cacheClient.set(`session:${sessionId}`, sessionData, { ttl: 604800 });
+  
+  return sessionId;
+}
+
+// 获取会话信息
+async function getSession(sessionId) {
+  const sessionData = await cacheClient.get(`session:${sessionId}`);
+  
+  if (sessionData) {
+    // 更新最后访问时间
+    sessionData.lastAccessedAt = Date.now();
+    await cacheClient.set(`session:${sessionId}`, sessionData, { ttl: 604800 });
+  }
+  
+  return sessionData;
+}
+
+// 销毁会话
+async function destroySession(sessionId) {
+  await cacheClient.del(`session:${sessionId}`);
+}
+```
+
+### 分布式锁
+
+使用 Redis 实现分布式锁，解决并发问题：
+
+```tsx
+import { RedisCacheClient } from '@yyc3_cube/redis-cache';
+
+const cacheClient = new RedisCacheClient({
+  host: 'localhost',
+  port: 6379
+});
+
+// 分布式锁实现
+async function acquireLock(key, expire = 30000) {
+  const lockKey = `lock:${key}`;
+  const lockValue = generateUniqueId();
+  
+  // 使用 SETNX 命令获取锁
+  const acquired = await cacheClient.executeCommand('set', lockKey, lockValue, 'NX', 'PX', expire);
+  
+  if (acquired) {
+    return {
+      release: async () => {
+        // 使用 Lua 脚本确保原子性释放锁
+        const script = `
+          if redis.call('get', KEYS[1]) == ARGV[1] then
+            return redis.call('del', KEYS[1])
+          else
+            return 0
+          end
+        `;
+        await cacheClient.executeCommand('eval', script, 1, lockKey, lockValue);
+      },
+      refresh: async () => {
+        // 刷新锁的过期时间
+        const refreshed = await cacheClient.executeCommand(
+          'pexpire', lockKey, expire
+        );
+        return refreshed === 1;
+      }
+    };
+  }
+  
+  return null;
+}
+
+// 使用分布式锁的示例
+async function processOrder(orderId) {
+  const lock = await acquireLock(`order:${orderId}`);
+  
+  if (!lock) {
+    throw new Error('订单处理中，请稍后再试');
+  }
+  
+  try {
+    // 处理订单逻辑
+    await processOrderLogic(orderId);
+  } finally {
+    // 确保释放锁
+    await lock.release();
+  }
+}
+```
+
+## 🛠️ 开发指南
+
+### 与设计系统集成
+
+Redis 缓存模块可以与设计系统无缝集成，创建高性能的 UI 组件：
+
+```tsx
+import React, { useEffect, useState } from 'react';
+import { RedisCacheClient } from '@yyc3_cube/redis-cache';
+import { Card, Table, TableBody, TableCell, TableHead, TableRow } from '@yyc3_cube/design-system';
+
+const cacheClient = new RedisCacheClient({
+  host: 'localhost',
+  port: 6379
+});
+
+function ProductList() {
+  const [products, setProducts] = useState([]);
+  const [loading, setLoading] = useState(true);
+  
+  useEffect(() => {
+    async function loadProducts() {
+      const cacheKey = 'products:list';
+      
+      // 尝试从缓存获取
+      const cachedProducts = await cacheClient.get(cacheKey);
+      
+      if (cachedProducts) {
+        setProducts(cachedProducts);
+        setLoading(false);
+        return;
+      }
+      
+      // 缓存未命中，从 API 获取
+      const response = await fetch('/api/products');
+      const freshProducts = await response.json();
+      
+      // 存入缓存，1小时过期
+      await cacheClient.set(cacheKey, freshProducts, { ttl: 3600 });
+      
+      setProducts(freshProducts);
+      setLoading(false);
+    }
+    
+    loadProducts();
+  }, []);
+  
+  if (loading) return <div>加载中...</div>;
+  
+  return (
+    <Card>
+      <h2>产品列表</h2>
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>ID</TableCell>
+            <TableCell>名称</TableCell>
+            <TableCell>价格</TableCell>
+            <TableCell>库存</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          {products.map(product => (
+            <TableRow key={product.id}>
+              <TableCell>{product.id}</TableCell>
+              <TableCell>{product.name}</TableCell>
+              <TableCell>{product.price}</TableCell>
+              <TableCell>{product.stock}</TableCell>
+            </TableRow>
+          ))}
+        </TableBody>
+      </Table>
+    </Card>
+  );
+}
+```
+
+### 性能优化
+
+使用 Redis 缓存模块时，请注意以下性能优化建议：
+
+- **合理设置过期时间**：根据数据更新频率设置合适的 TTL
+- **使用缓存预热**：在应用启动时预热常用数据
+- **避免缓存穿透**：对不存在的键设置短期缓存
+- **使用连接池**：合理配置连接池大小，避免频繁创建连接
+- **优化键设计**：使用有意义的键名，包含业务前缀和ID
+- **使用缓存标签**：对相关缓存项添加标签，便于批量管理
+
+## 📚 相关资源
+
+- [设计系统文档](design-system.mdx)：了解如何与UI组件集成
+- [AI分析工具文档](ai-analysis.mdx)：学习如何缓存分析结果
+- [WebSocket通信文档](websocket-core.mdx)：实现实时通信与缓存更新

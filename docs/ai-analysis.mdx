@@ -1,0 +1,361 @@
+# AI 分析工具
+
+## 🤖 AI 分析工具简介
+
+YYC3 Cube AI 分析工具是一套强大的数据处理和分析解决方案，集成了先进的AI算法，帮助开发者快速实现数据驱动的业务智能功能。
+
+## ✨ 核心特性
+
+- **数据预处理**：支持数据清洗、转换和规范化
+- **统计分析**：提供描述性统计、相关性分析等功能
+- **预测模型**：集成多种机器学习算法，支持预测分析
+- **异常检测**：自动识别数据中的异常值和离群点
+- **可视化**：内置数据可视化组件，直观展示分析结果
+- **实时分析**：支持流式数据实时处理和分析
+
+## 📦 安装
+
+```bash
+npm install @yyc3_cube/ai-analysis
+# 或
+pnpm add @yyc3_cube/ai-analysis
+# 或
+yarn add @yyc3_cube/ai-analysis
+```
+
+## 🚀 快速开始
+
+### 基础使用
+
+```tsx
+import { analyzeData } from '@yyc3_cube/ai-analysis';
+
+// 基础数据分析
+const result = await analyzeData({
+  dataset: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
+  options: {
+    model: 'descriptive', // 描述性分析
+  }
+});
+
+console.log(result);
+// 输出示例：
+// {
+//   mean: 5.5,
+//   median: 5.5,
+//   mode: undefined,
+//   min: 1,
+//   max: 10,
+//   range: 9,
+//   variance: 8.25,
+//   stdDev: 2.8722813232690143,
+//   count: 10
+// }
+```
+
+### 预测分析
+
+```tsx
+import { analyzeData, trainModel } from '@yyc3_cube/ai-analysis';
+
+// 准备训练数据
+const trainingData = [
+  { x: 1, y: 2 },
+  { x: 2, y: 4 },
+  { x: 3, y: 6 },
+  { x: 4, y: 8 },
+  { x: 5, y: 10 }
+];
+
+// 训练模型
+const model = await trainModel({
+  trainingData,
+  options: {
+    model: 'linear', // 线性回归模型
+  }
+});
+
+// 使用模型进行预测
+const prediction = await analyzeData({
+  dataset: [{ x: 6 }],
+  options: {
+    model: 'predictive',
+    trainedModel: model
+  }
+});
+
+console.log(prediction);
+// 输出示例：
+// [{ x: 6, y: 12 }]
+```
+
+## 📚 API 文档
+
+### analyzeData
+
+数据分析的核心函数，支持多种分析模式。
+
+**参数**：
+- `dataset`: `any[]` - 要分析的数据集
+- `options`: 分析选项
+  - `model`: `'descriptive' | 'predictive' | 'anomaly'` - 分析模型类型
+  - `trainedModel`: 预测分析时使用的训练好的模型
+  - `threshold`: 异常检测的阈值
+  - 其他模型特定参数
+
+**返回值**：分析结果，格式取决于所选模型
+
+**示例**：
+
+```tsx
+import { analyzeData } from '@yyc3_cube/ai-analysis';
+
+// 描述性分析
+const result1 = await analyzeData({
+  dataset: [1, 2, 3, 4, 5],
+  options: { model: 'descriptive' }
+});
+
+// 异常检测
+const result2 = await analyzeData({
+  dataset: [1, 2, 3, 4, 100],
+  options: {
+    model: 'anomaly',
+    threshold: 3 // 3倍标准差
+  }
+});
+```
+
+### trainModel
+
+训练预测模型的函数。
+
+**参数**：
+- `trainingData`: `any[]` - 训练数据集
+- `options`: 训练选项
+  - `model`: `'linear' | 'logistic' | 'decision-tree' | 'random-forest'` - 模型类型
+  - `epochs`: 训练轮数（神经网络模型）
+  - `learningRate`: 学习率（神经网络模型）
+  - `testSplit`: 测试集比例
+
+**返回值**：训练好的模型，可用于预测分析
+
+**示例**：
+
+```tsx
+import { trainModel } from '@yyc3_cube/ai-analysis';
+
+// 训练线性回归模型
+const model = await trainModel({
+  trainingData: [
+    { features: [1], label: 2 },
+    { features: [2], label: 4 },
+    { features: [3], label: 6 }
+  ],
+  options: {
+    model: 'linear',
+    testSplit: 0.2
+  }
+});
+```
+
+### cleanData
+
+数据清洗函数，用于预处理原始数据。
+
+**参数**：
+- `dataset`: `any[]` - 原始数据集
+- `options`: 清洗选项
+  - `removeNull`: 是否移除空值
+  - `fillNull`: 如何填充空值 (`'mean' | 'median' | 'mode' | number`)
+  - `normalize`: 是否归一化数据
+  - `outlierHandling`: 异常值处理方式 (`'remove' | 'cap' | 'ignore'`)
+
+**返回值**：清洗后的数据集
+
+**示例**：
+
+```tsx
+import { cleanData } from '@yyc3_cube/ai-analysis';
+
+const cleanedData = cleanData(
+  [1, 2, null, 4, 5, 1000],
+  {
+    removeNull: true,
+    outlierHandling: 'remove',
+    normalize: true
+  }
+);
+```
+
+## 🎯 使用场景
+
+### 销售预测
+
+使用历史销售数据训练模型，预测未来销售趋势：
+
+```tsx
+import { trainModel, analyzeData } from '@yyc3_cube/ai-analysis';
+
+// 历史销售数据
+const salesData = [
+  { month: 1, sales: 1000 },
+  { month: 2, sales: 1200 },
+  { month: 3, sales: 1500 },
+  { month: 4, sales: 1400 },
+  { month: 5, sales: 1700 },
+  { month: 6, sales: 1900 }
+];
+
+// 转换为训练数据格式
+const trainingData = salesData.map(item => ({
+  features: [item.month],
+  label: item.sales
+}));
+
+// 训练模型
+const model = await trainModel({
+  trainingData,
+  options: { model: 'linear' }
+});
+
+// 预测未来3个月的销售额
+const futureMonths = [7, 8, 9].map(month => ({ features: [month] }));
+const predictions = await analyzeData({
+  dataset: futureMonths,
+  options: {
+    model: 'predictive',
+    trainedModel: model
+  }
+});
+
+console.log(predictions);
+// 输出示例：
+// [
+//   { features: [7], prediction: 2050 },
+//   { features: [8], prediction: 2200 },
+//   { features: [9], prediction: 2350 }
+// ]
+```
+
+### 客户流失预测
+
+识别可能流失的客户，提前采取挽留措施：
+
+```tsx
+import { trainModel, analyzeData } from '@yyc3_cube/ai-analysis';
+
+// 客户数据，包含是否流失的标签
+const customerData = [
+  { age: 30, usage: 5, spent: 100, churned: 0 },
+  { age: 45, usage: 2, spent: 50, churned: 1 },
+  { age: 28, usage: 8, spent: 150, churned: 0 },
+  { age: 52, usage: 1, spent: 30, churned: 1 },
+  { age: 35, usage: 6, spent: 120, churned: 0 }
+];
+
+// 训练逻辑回归模型
+const model = await trainModel({
+  trainingData: customerData.map(c => ({
+    features: [c.age, c.usage, c.spent],
+    label: c.churned
+  })),
+  options: { model: 'logistic' }
+});
+
+// 预测新客户流失风险
+const newCustomers = [
+  { features: [40, 3, 70] },
+  { features: [29, 7, 130] }
+];
+const predictions = await analyzeData({
+  dataset: newCustomers,
+  options: {
+    model: 'predictive',
+    trainedModel: model
+  }
+});
+
+console.log(predictions);
+// 输出示例（1表示高流失风险）：
+// [
+//   { features: [40, 3, 70], prediction: 0.75 },
+//   { features: [29, 7, 130], prediction: 0.12 }
+// ]
+```
+
+## 🛠️ 开发指南
+
+### 与设计系统集成
+
+AI分析工具可以与设计系统无缝集成，创建可视化数据仪表盘：
+
+```tsx
+import React, { useEffect, useState } from 'react';
+import { analyzeData } from '@yyc3_cube/ai-analysis';
+import { Card, Table, TableBody, TableCell, TableHead, TableRow } from '@yyc3_cube/design-system';
+
+function AnalyticsDashboard() {
+  const [stats, setStats] = useState(null);
+  
+  useEffect(() => {
+    async function loadStats() {
+      const result = await analyzeData({
+        dataset: [/* 数据 */],
+        options: { model: 'descriptive' }
+      });
+      setStats(result);
+    }
+    loadStats();
+  }, []);
+  
+  if (!stats) return <div>加载中...</div>;
+  
+  return (
+    <Card>
+      <h2>数据分析结果</h2>
+      <Table>
+        <TableHead>
+          <TableRow>
+            <TableCell>统计指标</TableCell>
+            <TableCell>值</TableCell>
+          </TableRow>
+        </TableHead>
+        <TableBody>
+          <TableRow>
+            <TableCell>平均值</TableCell>
+            <TableCell>{stats.mean}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>中位数</TableCell>
+            <TableCell>{stats.median}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>最大值</TableCell>
+            <TableCell>{stats.max}</TableCell>
+          </TableRow>
+          <TableRow>
+            <TableCell>最小值</TableCell>
+            <TableCell>{stats.min}</TableCell>
+          </TableRow>
+        </TableBody>
+      </Table>
+    </Card>
+  );
+}
+```
+
+### 性能优化
+
+处理大数据集时，请注意以下性能优化建议：
+
+- **数据分批处理**：对大型数据集进行分批处理
+- **使用Web Worker**：在后台线程中运行计算密集型任务
+- **缓存结果**：缓存已计算的分析结果
+- **选择合适的模型**：根据数据规模选择适当的算法
+
+## 📚 相关资源
+
+- [设计系统文档](design-system.mdx)：了解如何与UI组件集成
+- [Redis缓存管理文档](redis-cache.mdx)：学习如何缓存分析结果
+- [WebSocket通信文档](websocket-core.mdx)：实现实时数据分析

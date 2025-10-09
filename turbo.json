@@ -1,0 +1,45 @@
+{
+  "$schema": "https://turbo.build/schema.json",
+  "tasks": {
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", ".next/**", "storybook-static/**"],
+      "inputs": ["src/**", "package.json", "tsconfig.json", "tsup.config.js", "tsup.config.ts"]
+    },
+    "test": {
+      "dependsOn": ["build"],
+      "outputs": ["coverage/**"],
+      "inputs": ["src/**", "test/**", "vitest.config.js", "vitest.config.ts"]
+    },
+    "lint": {
+      "outputs": [],
+      "inputs": ["src/**", ".eslintrc.js", ".eslintignore"]
+    },
+    "format": {
+      "outputs": [],
+      "inputs": ["src/**", ".prettierrc.js", ".prettierignore"]
+    },
+    "storybook": {
+      "cache": false,
+      "persistent": true,
+      "inputs": ["src/**", "stories/**", ".storybook/**", "package.json"]
+    },
+    "build-storybook": {
+      "dependsOn": ["build"],
+      "outputs": ["storybook-static/**"]
+    }
+  },
+  "globalDependencies": [
+    "package.json",
+    "tsconfig.json",
+    ".eslintrc.js",
+    ".prettierrc.js"
+  ],
+  "remoteCache": {
+    "enabled": false
+  }
+}
